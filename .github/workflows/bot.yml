@@ -1,0 +1,23 @@
+name: Run Python Bot
+
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '*/10 * * * *'  # har 10 daqiqada ishga tushadi
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: pip install python-telegram-bot --upgrade
+    - name: Run Bot
+      run: python bot.py
+      env:
+        BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
