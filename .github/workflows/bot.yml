@@ -1,4 +1,4 @@
-name: Run Python Bot
+name: Run python mybot/bot.py
 
 on:
   push:
